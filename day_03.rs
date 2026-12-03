@@ -10,9 +10,7 @@ fn main() {
     let mut map = Vec::new();
     for line in io::BufReader::new(
         File::open(env::args().nth(1).unwrap_or("./input.txt".to_string())).unwrap(),
-    )
-    .lines()
-    {
+    ).lines() {
         map.push(line.unwrap().into_bytes());
     }
     println!("Part 1: {} squares", square_count(&map, false));
@@ -33,12 +31,9 @@ fn square_count(map: &Vec<Vec<u8>>, rotated: bool) -> usize {
                         if xoff + yoff != 0 && x0 >= yoff {
                             let (x2, y2) = (x0 - yoff, y0 + xoff);
                             let (x3, y3) = (x2 + xoff, y2 + yoff);
-                            if x1 < map_w
-                                && y1 < map_h
-                                && x2 < map_w
-                                && y2 < map_h
-                                && x3 < map_w
-                                && y3 < map_h
+                            if x1 < map_w && y1 < map_h
+                                && x2 < map_w && y2 < map_h
+                                && x3 < map_w && y3 < map_h
                                 && map[y1][x1] == b'#'
                                 && map[y2][x2] == b'#'
                                 && map[y3][x3] == b'#'
